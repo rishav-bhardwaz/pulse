@@ -1,0 +1,35 @@
+{
+  "name": "@rishav-bhardwaz/pulse-collector",
+  "version": "0.1.0",
+  "description": "Ingest pulse beacons: a fetch handler with validation, CORS, clock-skew correction, bot filtering and rate limits.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishav-bhardwaz/pulse.git",
+    "directory": "packages/pulse-collector"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@rishav-bhardwaz/pulse-core": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {},
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
