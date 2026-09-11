@@ -1,4 +1,10 @@
-export { createPulse, Pulse, type PulseOptions, type PulsePlugin } from "./client.js";
+export {
+  createPulse,
+  type PageView,
+  Pulse,
+  type PulseOptions,
+  type PulsePlugin,
+} from "./client.js";
 export type {
   Attribution,
   Batch,

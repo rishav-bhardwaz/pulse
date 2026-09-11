@@ -38,6 +38,13 @@ export interface PulseOptions {
 }
 
 type Listener = (event: PulseEvent) => void;
+/** A page view: the route and its id, and the URL path it was entered at. */
+export interface PageView {
+  route: string;
+  pageId: string;
+  path: string;
+}
+type NavigateListener = (page: PageView, previous: PageView) => void;
 
 /**
  * Collects events from plugins and ships them in batches: on an interval,
@@ -59,6 +66,7 @@ export class Pulse {
   #sending: Promise<void> | null = null;
   #teardowns: (() => void)[] = [];
   #listeners = new Set<Listener>();
+  #navListeners = new Set<NavigateListener>();
   #destroyed = false;
   readonly #o: Required<
     Pick<PulseOptions, "flushIntervalMs" | "maxBatchEvents" | "maxBatchBytes" | "maxQueue">
@@ -134,8 +142,22 @@ export class Pulse {
   /** A soft navigation: new page view, new route template. */
   navigate(route: string): void {
     if (route === this.#route) return;
+    const previous = this.page;
     this.#route = route;
     this.#pageId = randomId();
+    const page = this.page;
+    for (const listener of this.#navListeners) listener(page, previous);
+  }
+
+  /** The current page view. */
+  get page(): PageView {
+    return { route: this.#route, pageId: this.#pageId, path: currentPath() };
+  }
+
+  /** Called on every soft navigation, after the new page view starts. */
+  onNavigate(listener: NavigateListener): () => void {
+    this.#navListeners.add(listener);
+    return () => this.#navListeners.delete(listener);
   }
 
   /** Observe events as they are tracked (after sampling and beforeSend). */
@@ -266,11 +288,16 @@ export class Pulse {
     this.#clearTimer();
     for (const teardown of this.#teardowns.splice(0).reverse()) teardown();
     this.#listeners.clear();
+    this.#navListeners.clear();
   }
 
   #log(message: string, error?: unknown): void {
     if (this.#o.debug) console.warn(`[pulse] ${message}`, error ?? "");
   }
+}
+
+function currentPath(): string {
+  return typeof location === "undefined" ? "/" : location.pathname;
 }
 
 function safeSessionStorage(): Storage | undefined {

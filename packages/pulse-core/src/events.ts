@@ -92,7 +92,10 @@ export interface Batch {
   events: PulseEvent[];
 }
 
-/** What callers pass to `track`: the client fills in ts, pageId and route. */
+/**
+ * What callers pass to `track`: the client fills in ts, pageId and route.
+ * Plugins reporting for an earlier page view (late CLS, INP) pass them.
+ */
 export type EventInput<E extends PulseEvent = PulseEvent> = E extends PulseEvent
-  ? Omit<E, "ts" | "pageId" | "route"> & Partial<Pick<E, "ts" | "route">>
+  ? Omit<E, "ts" | "pageId" | "route"> & Partial<Pick<E, "ts" | "route" | "pageId">>
   : never;
