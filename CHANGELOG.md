@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+- `@rishav-bhardwaz/pulse-vitals`: LCP, INP, CLS, FCP and TTFB from web-vitals 6
+  with attribution (LCP sub-parts, INP sub-parts and longest script, largest
+  shift), soft navigations, and metrics attributed to the page view they
+  happened on rather than the route current when they were reported.
+- Long Animation Frames: the worst frames per page view with the script,
+  invoker and forced layout responsible.
+- `pulse-core`: `pulse.page`, `pulse.onNavigate`; events may carry an earlier
+  page view's `pageId`.
+
 ## 0.1.0
 
 - `@rishav-bhardwaz/pulse-core`: the wire format; a batching client that sends
