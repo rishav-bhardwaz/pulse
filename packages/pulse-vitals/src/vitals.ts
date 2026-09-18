@@ -1,10 +1,4 @@
-import type {
-  Attribution,
-  PageView,
-  Pulse,
-  PulsePlugin,
-  VitalEvent,
-} from "@rishav-bhardwaz/pulse-core";
+import type { Attribution, PageView, Pulse, PulsePlugin } from "@rishav-bhardwaz/pulse-core";
 import type {
   CLSMetricWithAttribution,
   FCPMetricWithAttribution,
