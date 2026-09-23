@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- `@rishav-bhardwaz/pulse-errors`: uncaught errors, unhandled rejections and
+  failed script loads; V8 and Gecko/WebKit stack parsing; fingerprints stable
+  across deploys and browsers (normalised messages, hash-free file paths, no
+  line numbers or minified names); breadcrumbs that never read element text;
+  noise filters; per-fingerprint rate limiting with occurrence counts.
+
 ## 0.2.0
 
 - `@rishav-bhardwaz/pulse-vitals`: LCP, INP, CLS, FCP and TTFB from web-vitals 6

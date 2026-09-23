@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-errors",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Error capture for pulse: stack parsing, build-stable fingerprints, breadcrumbs, noise filtering and per-fingerprint rate limits.",
   "license": "MIT",
   "type": "module",
