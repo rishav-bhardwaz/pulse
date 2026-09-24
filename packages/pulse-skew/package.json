@@ -1,0 +1,31 @@
+{
+  "name": "@rishav-bhardwaz/pulse-skew",
+  "version": "0.1.0",
+  "description": "Deploy skew protection for pulse: detect a newer deployment, recover from chunk load errors, reload safely.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishav-bhardwaz/pulse.git",
+    "directory": "packages/pulse-skew"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@rishav-bhardwaz/pulse-core": "workspace:*"
+  },
+  "peerDependencies": {}
+}
