@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- `@rishav-bhardwaz/pulse-skew`: deploy skew protection. Learns of a newer
+  deployment from a response header or a version endpoint (on focus and on a
+  jittered interval), then turns the next in-app navigation into a full page
+  load. Chunk load errors (webpack, Vite, Chromium, Firefox, Safari) reload at
+  once. A per-deployment guard prevents reload loops; every step is reported.
+
 ## 0.3.0
 
 - `@rishav-bhardwaz/pulse-errors`: uncaught errors, unhandled rejections and
