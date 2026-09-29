@@ -13,7 +13,7 @@
     },
     "packages/pulse-collector": {
       "name": "@rishav-bhardwaz/pulse-collector",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
         "zod": "^4.6.7",
@@ -24,25 +24,32 @@
     },
     "packages/pulse-core": {
       "name": "@rishav-bhardwaz/pulse-core",
-      "version": "0.3.0",
+      "version": "0.4.0",
     },
     "packages/pulse-errors": {
       "name": "@rishav-bhardwaz/pulse-errors",
-      "version": "0.3.0",
+      "version": "0.4.0",
+      "dependencies": {
+        "@rishav-bhardwaz/pulse-core": "workspace:*",
+      },
+    },
+    "packages/pulse-flags": {
+      "name": "@rishav-bhardwaz/pulse-flags",
+      "version": "0.1.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-skew": {
       "name": "@rishav-bhardwaz/pulse-skew",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-vitals": {
       "name": "@rishav-bhardwaz/pulse-vitals",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
         "web-vitals": "^6.2.3",
@@ -79,6 +86,8 @@
     "@rishav-bhardwaz/pulse-core": ["@rishav-bhardwaz/pulse-core@workspace:packages/pulse-core"],
 
     "@rishav-bhardwaz/pulse-errors": ["@rishav-bhardwaz/pulse-errors@workspace:packages/pulse-errors"],
+
+    "@rishav-bhardwaz/pulse-flags": ["@rishav-bhardwaz/pulse-flags@workspace:packages/pulse-flags"],
 
     "@rishav-bhardwaz/pulse-skew": ["@rishav-bhardwaz/pulse-skew@workspace:packages/pulse-skew"],
 
