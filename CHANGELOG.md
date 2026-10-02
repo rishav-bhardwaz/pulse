@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- `@rishav-bhardwaz/pulse-flags`: typed flag definitions; deterministic rollout
+  buckets that the server and the browser compute identically, so SSR can
+  bootstrap the page with no flash of the default; an escaped bootstrap script;
+  values fixed for the length of a page view; one exposure event per variant
+  per session (never for `peek` or QA overrides); `?pulse-flags=` overrides;
+  a PostHog provider.
+
 ## 0.4.0
 
 - `@rishav-bhardwaz/pulse-skew`: deploy skew protection. Learns of a newer
