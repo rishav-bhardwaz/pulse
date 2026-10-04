@@ -1,0 +1,41 @@
+{
+  "name": "@rishav-bhardwaz/pulse-react",
+  "version": "0.1.0",
+  "description": "React bindings for pulse: provider, error boundary, React 19 root error handlers, flag and route hooks.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishav-bhardwaz/pulse.git",
+    "directory": "packages/pulse-react"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@rishav-bhardwaz/pulse-core": "workspace:*",
+    "@rishav-bhardwaz/pulse-errors": "workspace:*",
+    "@rishav-bhardwaz/pulse-flags": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

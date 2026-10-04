@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true,
+    "types": []
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../pulse-core/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-errors/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-flags/tsconfig.build.json"
+    }
+  ]
+}
