@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-vitals",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Core Web Vitals with attribution, soft-navigation aware, and Long Animation Frame reporting for pulse.",
   "license": "MIT",
   "type": "module",

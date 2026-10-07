@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0
+
+- `@rishav-bhardwaz/pulse-react`: `PulseProvider`, `ErrorBoundary` (reset by
+  button or `resetKeys`, named boundaries, component stacks),
+  `reactRootErrorHandlers` for React 19's `onCaughtError`, `onUncaughtError`
+  and `onRecoverableError` (hydration mismatches), `useFlag`,
+  `useRouteTemplate`, `useTrack`.
+- `@rishav-bhardwaz/pulse-next`: `withPulse` (Next's `deploymentId`, the id in
+  the client bundle and on every response), `PulseNextRoute` (App Router
+  params to route templates), `pulseCollectorRoute`, `pulseVersionRoute`,
+  `flagBootstrap`.
+
 ## 0.5.0
 
 - `@rishav-bhardwaz/pulse-flags`: typed flag definitions; deterministic rollout
