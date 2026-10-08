@@ -1,0 +1,37 @@
+{
+  "name": "@rishav-bhardwaz/pulse-budgets",
+  "version": "0.1.0",
+  "description": "Performance budgets for CI: bundle sizes (raw, gzip, brotli) and field Web Vitals, with diffs against the base branch.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishav-bhardwaz/pulse.git",
+    "directory": "packages/pulse-budgets"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {},
+  "bin": {
+    "pulse-budgets": "./dist/bin.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

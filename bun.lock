@@ -11,9 +11,22 @@
         "typescript": "^7.0.2",
       },
     },
+    "packages/pulse-budgets": {
+      "name": "@rishav-bhardwaz/pulse-budgets",
+      "version": "0.1.0",
+      "bin": {
+        "pulse-budgets": "./dist/cli.js",
+      },
+      "dependencies": {
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@types/node": "^26.6.12",
+      },
+    },
     "packages/pulse-collector": {
       "name": "@rishav-bhardwaz/pulse-collector",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
         "zod": "^4.6.7",
@@ -24,25 +37,25 @@
     },
     "packages/pulse-core": {
       "name": "@rishav-bhardwaz/pulse-core",
-      "version": "0.5.0",
+      "version": "0.6.0",
     },
     "packages/pulse-errors": {
       "name": "@rishav-bhardwaz/pulse-errors",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-flags": {
       "name": "@rishav-bhardwaz/pulse-flags",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-next": {
       "name": "@rishav-bhardwaz/pulse-next",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-collector": "workspace:*",
         "@rishav-bhardwaz/pulse-flags": "workspace:*",
@@ -63,7 +76,7 @@
     },
     "packages/pulse-react": {
       "name": "@rishav-bhardwaz/pulse-react",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
         "@rishav-bhardwaz/pulse-errors": "workspace:*",
@@ -81,14 +94,14 @@
     },
     "packages/pulse-skew": {
       "name": "@rishav-bhardwaz/pulse-skew",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-vitals": {
       "name": "@rishav-bhardwaz/pulse-vitals",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@rishav-bhardwaz/pulse-core": "workspace:*",
         "web-vitals": "^6.2.3",
@@ -217,6 +230,8 @@
     "@next/swc-win32-arm64-msvc": ["@next/swc-win32-arm64-msvc@16.5.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-e1WqZja1QchFf4U25ltA8gSWzhkd7TVRHfd3K4QMTo9iOG0zWKI5Pz/2dp+ENabh5JtE+uv7XQNfWu9AenDXTw=="],
 
     "@next/swc-win32-x64-msvc": ["@next/swc-win32-x64-msvc@16.5.1", "", { "os": "win32", "cpu": "x64" }, "sha512-xWyqkDtS21d3PyKdQSHb6EqLAeCePWSADum3rbkEuYsY/ZYoJtS0dJ+qLum4Z8CAMrGRUvDKru+/+5LOH8BC+A=="],
+
+    "@rishav-bhardwaz/pulse-budgets": ["@rishav-bhardwaz/pulse-budgets@workspace:packages/pulse-budgets"],
 
     "@rishav-bhardwaz/pulse-collector": ["@rishav-bhardwaz/pulse-collector@workspace:packages/pulse-collector"],
 
