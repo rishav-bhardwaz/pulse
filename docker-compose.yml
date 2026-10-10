@@ -1,0 +1,7 @@
+# Postgres for the collector's sink tests: `bun run infra:up`, then `bun run test`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: pulse, POSTGRES_PASSWORD: pulse, POSTGRES_DB: pulse }
+    ports: ["55434:5432"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "pulse"], interval: 2s, retries: 20 }

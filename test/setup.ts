@@ -1,3 +1,5 @@
+process.env.PULSE_TEST_PG_URL ??= "postgres://pulse:pulse@localhost:55434/pulse";
+
 // A DOM for unit tests, keeping Bun's own fetch, Request, Response and
 // Headers: the collector tests need the real ones, not happy-dom's.
 import { GlobalRegistrator } from "@happy-dom/global-registrator";

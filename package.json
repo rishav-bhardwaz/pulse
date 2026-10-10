@@ -12,7 +12,10 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test packages",
-    "check": "bun run lint && bun run typecheck && bun run test"
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down -v",
+    "test:e2e": "cd examples/shop && bun run build && bunx playwright test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
