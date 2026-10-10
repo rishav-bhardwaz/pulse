@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-skew",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Deploy skew protection for pulse: detect a newer deployment, recover from chunk load errors, reload safely.",
   "license": "MIT",
   "type": "module",

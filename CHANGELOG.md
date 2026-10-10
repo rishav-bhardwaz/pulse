@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+
+- `@rishav-bhardwaz/pulse-budgets`: `pulse-budgets size` measures build output
+  as a CDN serves it (gzip 9, brotli 11), per file or in total, fails on
+  limits and on growth against the base branch's report, matches hashed
+  chunks across builds, and writes a PR-comment table. `pulse-budgets vitals`
+  fails when a route's field p75 is over budget, ignoring routes with too few
+  samples to judge.
+
 ## 0.6.0
 
 - `@rishav-bhardwaz/pulse-react`: `PulseProvider`, `ErrorBoundary` (reset by
