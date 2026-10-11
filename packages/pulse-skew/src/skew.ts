@@ -138,17 +138,26 @@ export function skew(options: SkewOptions): PulsePlugin {
       }
 
       // 3. A chunk failed to load: the app is already broken, recover now.
+      let recovering = false;
       const onChunkError = (error: unknown, event?: Event) => {
-        if (!isChunkLoadError(error)) return;
+        if (recovering || !isChunkLoadError(error)) return;
         report("chunk_error", String((error as { message?: string }).message ?? error));
         if (
           mode !== "never" &&
           reload("chunk load error", state.latest ?? `after:${state.current}`)
         ) {
+          recovering = true; // one failure reaches us by several routes; act once
           event?.preventDefault();
           loc.reload();
         }
       };
+      // React.lazy failures are caught by error boundaries and never reach
+      // window; they do reach pulse as error events (via pulse-errors).
+      undo.push(
+        pulse.subscribe((e) => {
+          if (e.kind === "error") onChunkError({ name: e.type, message: e.message });
+        }),
+      );
       const onRejection = (e: Event) => onChunkError((e as PromiseRejectionEvent).reason, e);
       const onError = (e: Event) =>
         onChunkError((e as ErrorEvent).error ?? (e as ErrorEvent).message, e);

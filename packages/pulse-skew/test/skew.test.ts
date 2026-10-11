@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { Pulse, type SkewEvent } from "@rishav-bhardwaz/pulse-core";
+import { Pulse, type ErrorEvent as PulseError, type SkewEvent } from "@rishav-bhardwaz/pulse-core";
 import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
 import { isChunkLoadError } from "../src/chunk-errors.ts";
 import { ReloadGuard } from "../src/guard.ts";
@@ -111,10 +111,18 @@ describe("skew", () => {
       dispatchEvent(e);
     };
     chunkError();
-    chunkError(); // after the "reload", the new page fails the same way: do not loop
+    chunkError(); // the same failure seen twice on one page: one recovery
     expect(loc.calls).toEqual(["reload"]);
     await pulse.flush();
-    expect(skewEvents()).toEqual(["chunk_error", "reload", "chunk_error", "reload_suppressed"]);
+    expect(skewEvents()).toEqual(["chunk_error", "reload"]);
+
+    // The reloaded page fails the same way (say the new build is broken): no loop.
+    await pulse.destroy();
+    const after = setup();
+    chunkError();
+    expect(after.calls).toEqual([]);
+    await pulse.flush();
+    expect(skewEvents()).toEqual(["chunk_error", "reload_suppressed"]);
   });
 
   test("Vite's preload error is taken over", () => {
@@ -140,6 +148,27 @@ describe("skew", () => {
     await pulse.flush();
     expect(skewEvents()).toEqual(["chunk_error"]);
   });
+});
+
+test("a chunk error caught by a React boundary still recovers, once", async () => {
+  const loc = setup();
+  const message = "Failed to fetch dynamically imported module: https://app/assets/Settings-1.js";
+  const reported: Omit<PulseError, "ts" | "pageId" | "route" | "count"> = {
+    kind: "error",
+    fingerprint: "f",
+    type: "TypeError",
+    message,
+    frames: [],
+    source: "boundary",
+    handled: true,
+    breadcrumbs: [],
+  };
+  // As pulse-errors reports a boundary-caught error - twice, as boundary and root handler might:
+  pulse.track({ ...reported, count: 1 });
+  pulse.track({ ...reported, count: 2 });
+  expect(loc.calls).toEqual(["reload"]);
+  await pulse.flush();
+  expect(skewEvents()).toEqual(["chunk_error", "reload"]);
 });
 
 test.each([
