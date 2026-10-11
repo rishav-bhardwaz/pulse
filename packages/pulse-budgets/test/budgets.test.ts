@@ -42,6 +42,8 @@ describe("sizes", () => {
 
   test("content hashes are stripped to match files across builds", () => {
     expect(stableName("dist/assets/index-3f2a9c1b.js")).toBe("dist/assets/index-[hash].js");
+    expect(stableName("dist/assets/Settings-BAENCxho.js")).toBe("dist/assets/Settings-[hash].js");
+    expect(stableName("dist/assets/vendor-settings.js")).toBe("dist/assets/vendor-settings.js");
     expect(stableName("_next/static/chunks/app/page.a1b2c3d4e5.js")).toBe(
       "_next/static/chunks/app/page.[hash].js",
     );

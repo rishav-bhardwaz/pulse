@@ -3,7 +3,18 @@ import { matchFiles, measureFiles, type Sizes, sum } from "./measure.js";
 
 /** Hashed file names change every build; strip the hash to match a file across builds. */
 export function stableName(file: string): string {
-  return file.replace(/([.-])[A-Za-z0-9_]{6,}(?=\.(m?js|css)$)/, "$1[hash]");
+  return file.replace(
+    /([.-])([A-Za-z0-9_]{6,})(?=\.(m?js|css)$)/,
+    (m, sep: string, part: string) => (looksLikeHash(part) ? `${sep}[hash]` : m),
+  );
+}
+
+/** Hex (webpack) or base64url (Rollup, Vite) content hashes - not names like `settings`. */
+export function looksLikeHash(part: string): boolean {
+  const digits = /\d/.test(part);
+  const mixed = /[a-z]/.test(part) && /[A-Z]/.test(part);
+  const hex = /^[0-9a-f]+$/i.test(part) && digits;
+  return hex || mixed || (digits && /[A-Za-z]/.test(part) && !/^[a-z]+_?v?\d{1,3}$/.test(part));
 }
 
 export interface Measurement {

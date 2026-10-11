@@ -80,8 +80,8 @@ describe("fingerprints", () => {
     expect(fingerprint("TypeError", "x is undefined", frames)).not.toBe(
       fingerprint("RangeError", "x is undefined", frames),
     );
-    const minA = [{ fn: "Ke", file: "https://a/main-aaaaaaaa.js", line: 1, col: 5 }];
-    const minB = [{ fn: "Zt", file: "https://a/main-bbbbbbbb.js", line: 1, col: 9 }];
+    const minA = [{ fn: "Ke", file: "https://a/main-3f2a9c1b.js", line: 1, col: 5 }];
+    const minB = [{ fn: "Zt", file: "https://a/main-77aa00bb.js", line: 1, col: 9 }];
     expect(fingerprint("Error", "boom", minA)).toBe(fingerprint("Error", "boom", minB));
   });
 });

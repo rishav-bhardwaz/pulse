@@ -31,8 +31,23 @@ export function normalizeFile(file: string): string {
   return path
     .split("?")[0]!
     .replace(/\/_next\/static\/[^/]+\/(?=_buildManifest|_ssgManifest)/, "/_next/static/<build>/")
-    .replace(/([.-])[0-9a-f]{6,}(?=\.(m?js|css)$)/i, "$1<hash>")
+    .replace(/([.-])([A-Za-z0-9_]{6,})(?=\.(m?js|css)$)/, (m, sep: string, part: string) =>
+      looksLikeHash(part) ? `${sep}<hash>` : m,
+    )
     .replace(/\/[0-9a-f]{16,}(?=\/)/gi, "/<hash>");
+}
+
+/**
+ * Content hashes: hex from webpack (`3f2a9c1b`), base64url from Rollup and
+ * Vite (`CzP3C3xb`). A real name like `settings` or `checkout_v2` has no
+ * mixed case, so a segment counts as a hash if it has a digit and is not all
+ * lowercase-word-like, or mixes upper and lower case.
+ */
+export function looksLikeHash(part: string): boolean {
+  const digits = /\d/.test(part);
+  const mixed = /[a-z]/.test(part) && /[A-Z]/.test(part);
+  const hex = /^[0-9a-f]+$/i.test(part) && digits;
+  return hex || mixed || (digits && /[A-Za-z]/.test(part) && !/^[a-z]+_?v?\d{1,3}$/.test(part));
 }
 
 /** Minified names (`a`, `Ke`, `t$1`) change every build and must not split a group. */
