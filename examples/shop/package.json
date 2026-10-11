@@ -1,0 +1,28 @@
+{
+  "name": "@pulse-examples/shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "VITE_DEPLOYMENT=dpl_a vite build --outDir dist/dpl_a && VITE_DEPLOYMENT=dpl_b vite build --outDir dist/dpl_b",
+    "start": "bun server.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@rishav-bhardwaz/pulse-collector": "workspace:*",
+    "@rishav-bhardwaz/pulse-core": "workspace:*",
+    "@rishav-bhardwaz/pulse-errors": "workspace:*",
+    "@rishav-bhardwaz/pulse-flags": "workspace:*",
+    "@rishav-bhardwaz/pulse-react": "workspace:*",
+    "@rishav-bhardwaz/pulse-skew": "workspace:*",
+    "@rishav-bhardwaz/pulse-vitals": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}
