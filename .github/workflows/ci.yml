@@ -6,11 +6,38 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: pulse, POSTGRES_PASSWORD: pulse, POSTGRES_DB: pulse }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U pulse" --health-interval 2s --health-retries 20
+    env:
+      PULSE_TEST_PG_URL: postgres://pulse:pulse@localhost:5432/pulse
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run typecheck
+      - run: bunx tsc -p examples/shop
       - run: bun run test
       - run: bun run build
+
+  e2e:
+    # The browser APIs pulse is built on - Event Timing, Long Animation
+    # Frames, sendBeacon, dynamic import failures - exist only in a browser.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+        working-directory: examples/shop
+      - run: bun run build
+        working-directory: examples/shop
+      - run: bunx playwright test
+        working-directory: examples/shop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-traces, path: examples/shop/test-results }
