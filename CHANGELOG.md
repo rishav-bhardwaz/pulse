@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0
+
+- Docs: README, architecture, adoption guide, decision records, package and
+  example readmes.
+
 ## 0.8.0
 
 - `pulse-collector`: `postgresSink` (one statement per batch, BRIN-indexed
