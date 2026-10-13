@@ -1,11 +1,112 @@
 # pulse
 
-Frontend runtime platform: real-user performance, errors, deploy-skew
-protection and feature flags for web apps, reported to a collector you own.
+A frontend runtime platform: **real-user performance, errors, deploy-skew
+protection and feature flags** for web apps, reported to a collector you own.
 
-> Early development. See [CHANGELOG](CHANGELOG.md).
+```ts
+const pulse = createPulse({
+  app: "shop",
+  release: "4.12.0",
+  deployment: process.env.NEXT_PUBLIC_PULSE_DEPLOYMENT,
+  endpoint: "/api/pulse",
+  sampleRate: { vital: 0.25, error: 1 },
+  plugins: [
+    vitals(), // LCP, INP, CLS, FCP, TTFB + attribution, LoAF
+    errors(), // stable fingerprints, breadcrumbs, rate limits
+    skew({ deployment, versionUrl: "/api/pulse/version" }), // stale tabs reload safely
+    flagsPlugin(flags), // exposures, once per session
+  ],
+});
+```
+
+## What it does
+
+|                         |                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Field Web Vitals**    | LCP, INP, CLS, FCP and TTFB from real sessions, with the _why_: LCP sub-parts, INP input delay / processing / presentation, the script that blocked the interaction (Long Animation Frames), the element that shifted. Soft navigations included, and every metric is attributed to the route it happened on, not the route current when it was sent. |
+| **Errors**              | Uncaught errors, rejections, failed script loads, React boundaries and React 19 root callbacks (including hydration mismatches). Fingerprints that stay the same across deploys, browsers and users. Breadcrumbs that never read page text. A render loop throwing 10,000 times becomes a few events with counts.                                     |
+| **Deploy skew**         | A tab opened before a deploy runs the old build: its lazy chunks are gone and its API calls may not match. pulse learns of the new deployment (response header, version endpoint), turns the next navigation into a full page load, and recovers from a missing chunk with a single, loop-guarded reload.                                             |
+| **Feature flags**       | Typed flags with deterministic rollouts that the server and browser compute identically - SSR renders the final variant, no flicker. Values hold still within a page view. One exposure event per variant per session, so experiment analysis counts only users who saw a variant. QA overrides via URL.                                              |
+| **Budgets in CI**       | `pulse-budgets size` fails a PR whose bundles exceed limits or grow past an allowance against `main`, with a PR-comment table. `pulse-budgets vitals` fails on field p75 regressions per route.                                                                                                                                                       |
+| **A collector you own** | A Web-standard handler (Next.js route, Bun, Hono, Node) with validation, CORS, clock-skew correction, bot filtering and rate limits; a Postgres sink with p75 and error reports.                                                                                                                                                                      |
+
+## Packages
+
+| package                                       |                                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`pulse-core`](packages/pulse-core)           | the client: batching, `sendBeacon` on hide, sampling, sessions, the wire format |
+| [`pulse-vitals`](packages/pulse-vitals)       | Web Vitals with attribution, soft navigations, Long Animation Frames            |
+| [`pulse-errors`](packages/pulse-errors)       | capture, stack parsing, fingerprints, breadcrumbs                               |
+| [`pulse-skew`](packages/pulse-skew)           | deploy skew detection and recovery                                              |
+| [`pulse-flags`](packages/pulse-flags)         | flags, rollouts, bootstrap, exposures, PostHog provider                         |
+| [`pulse-react`](packages/pulse-react)         | provider, `ErrorBoundary`, React 19 root handlers, `useFlag`                    |
+| [`pulse-next`](packages/pulse-next)           | `withPulse`, route templates, collector and version routes                      |
+| [`pulse-collector`](packages/pulse-collector) | ingestion handler, Postgres sink, reports                                       |
+| [`pulse-budgets`](packages/pulse-budgets)     | bundle-size and field-vitals budgets for CI                                     |
+
+The browser packages (core, vitals, errors, skew, flags) add 7.9 kB gzip to
+an app; web-vitals' attribution build (5.5 kB) is loaded lazily, after the
+page is interactive.
+
+## Next.js in five minutes
+
+```ts
+// next.config.ts
+export default withPulse({
+  /* your config */
+});
+```
+
+```ts
+// app/api/pulse/route.ts
+export const { POST, OPTIONS } = pulseCollectorRoute({ sink: postgresSink(pool) });
+// app/api/pulse/version/route.ts
+export const { GET, dynamic } = pulseVersionRoute();
+```
+
+```tsx
+// app/pulse.tsx ("use client"), rendered in the root layout
+const deployment = process.env.NEXT_PUBLIC_PULSE_DEPLOYMENT!;
+const pulse =
+  typeof window === "undefined"
+    ? null
+    : createPulse({
+        /* as above */
+      });
+
+export function Pulse({ children }: { children: React.ReactNode }) {
+  return (
+    <PulseProvider pulse={pulse} flags={flags}>
+      <PulseNextRoute />
+      <ErrorBoundary name="app" fallback={<ErrorPage />}>
+        {children}
+      </ErrorBoundary>
+    </PulseProvider>
+  );
+}
+```
+
+```yaml
+# .github/workflows/ci.yml
+- run: bunx pulse-budgets size --baseline base-report.json --out report.json --markdown budgets.md
+```
+
+A complete app - Vite + React 19, two deployments, a test server that
+"deploys" - is in [`examples/shop`](examples/shop), with Playwright tests
+that prove each feature in a real browser.
+
+## Docs
+
+- [Architecture](docs/ARCHITECTURE.md) - how each piece works and why
+- [Adopting pulse](docs/ADOPTING.md) - rolling it out to an existing app
+- [Decision records](docs/adr)
+- [Changelog](CHANGELOG.md)
+
+## Development
 
 ```bash
 bun install
-bun run check
+bun run infra:up    # Postgres for the collector sink tests
+bun run check       # lint, typecheck, unit tests (happy-dom)
+bun run test:e2e    # build the example twice and run Playwright in Chromium
 ```
