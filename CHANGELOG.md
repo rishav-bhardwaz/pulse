@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0
+
+- `pulse-collector`: `postgresSink` (one statement per batch, BRIN-indexed
+  time, partial indexes for vitals and errors), `vitalsReport` (p75 per route,
+  per device class) and `errorsReport` (by fingerprint: occurrences, sessions,
+  releases).
+- `pulse-skew`: chunk load errors caught by React error boundaries now trigger
+  recovery too; one failure seen by several handlers recovers once.
+- `pulse-errors`, `pulse-budgets`: Rollup/Vite base64url content hashes are
+  recognised, so fingerprints and budget rows stay stable across deploys
+  (found by the new end-to-end suite).
+- `examples/shop`: Vite + React 19 app using every plugin, served as two
+  deployments; Playwright tests in Chromium for vitals and LoAF attribution,
+  error boundaries and fingerprints across deploys, skew recovery, and
+  flicker-free flags.
+
 ## 0.7.0
 
 - `@rishav-bhardwaz/pulse-budgets`: `pulse-budgets size` measures build output

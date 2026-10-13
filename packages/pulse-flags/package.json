@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-flags",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Feature flags for pulse: typed definitions, deterministic rollouts shared by server and browser, flicker-free bootstrap, exposure logging, QA overrides.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-react",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "React bindings for pulse: provider, error boundary, React 19 root error handlers, flag and route hooks.",
   "license": "MIT",
   "type": "module",
