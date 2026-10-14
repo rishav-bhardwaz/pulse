@@ -1,0 +1,141 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`public API: pulse-core 1`] = `
+[
+  "KEEPALIVE_LIMIT: number",
+  "Pulse: function",
+  "Session: function",
+  "beaconTransport: function",
+  "byteLength: function",
+  "createPulse: function",
+  "hash01: function",
+  "randomId: function",
+]
+`;
+
+exports[`public API: pulse-core/testing 1`] = `
+[
+  "MemoryTransport: function",
+]
+`;
+
+exports[`public API: pulse-vitals 1`] = `
+[
+  "PageViews: function",
+  "attributionOf: function",
+  "loafProps: function",
+  "observeLongAnimationFrames: function",
+  "round: function",
+  "sanitizeUrl: function",
+  "vitals: function",
+  "worstScript: function",
+]
+`;
+
+exports[`public API: pulse-errors 1`] = `
+[
+  "Breadcrumbs: function",
+  "DEFAULT_IGNORE: object",
+  "ErrorTracker: function",
+  "captureError: function",
+  "describeElement: function",
+  "errorTracker: function",
+  "errors: function",
+  "fingerprint: function",
+  "instrument: function",
+  "isExtensionFrame: function",
+  "looksLikeHash: function",
+  "normalizeFile: function",
+  "normalizeMessage: function",
+  "parseStack: function",
+]
+`;
+
+exports[`public API: pulse-skew 1`] = `
+[
+  "DEPLOYMENT_HEADER: string",
+  "ReloadGuard: function",
+  "isChunkLoadError: function",
+  "skew: function",
+  "skewState: function",
+  "versionHandler: function",
+]
+`;
+
+exports[`public API: pulse-flags 1`] = `
+[
+  "Flags: function",
+  "bootstrapScript: function",
+  "bucket: function",
+  "createFlags: function",
+  "defineFlags: function",
+  "evaluateFlags: function",
+  "flagsPlugin: function",
+  "posthogProvider: function",
+  "readOverrides: function",
+]
+`;
+
+exports[`public API: pulse-react 1`] = `
+[
+  "ErrorBoundary: function",
+  "PulseProvider: function",
+  "reactRootErrorHandlers: function",
+  "useFlag: function",
+  "useFlagsClient: function",
+  "usePulse: function",
+  "useRouteTemplate: function",
+  "useTrack: function",
+]
+`;
+
+exports[`public API: pulse-next 1`] = `
+[
+  "flagBootstrap: function",
+  "pulseCollectorRoute: function",
+  "pulseVersionRoute: function",
+  "resolveDeploymentId: function",
+  "templateFromParams: function",
+  "withPulse: function",
+]
+`;
+
+exports[`public API: pulse-collector 1`] = `
+[
+  "MemorySink: function",
+  "RateLimiter: function",
+  "batchSchema: object",
+  "createCollector: function",
+  "errorsReport: function",
+  "eventSchema: object",
+  "fanOut: function",
+  "isBot: function",
+  "jsonLinesSink: function",
+  "migratePulse: function",
+  "parseClient: function",
+  "postgresSink: function",
+  "pulseSchemaSql: function",
+  "vitalsReport: function",
+]
+`;
+
+exports[`public API: pulse-budgets 1`] = `
+[
+  "checkVitals: function",
+  "collect: function",
+  "configSchema: object",
+  "evaluate: function",
+  "formatDelta: function",
+  "formatSize: function",
+  "formatVitals: function",
+  "loadConfig: function",
+  "main: function",
+  "markdown: function",
+  "matchFiles: function",
+  "measure: function",
+  "measureFiles: function",
+  "parseSize: function",
+  "stableName: function",
+  "text: function",
+]
+`;
