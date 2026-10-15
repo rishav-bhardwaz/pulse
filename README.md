@@ -124,3 +124,11 @@ bun run infra:up    # Postgres for the collector sink tests
 bun run check       # lint, typecheck, unit tests (happy-dom)
 bun run test:e2e    # build the example twice and run Playwright in Chromium
 ```
+
+Requires Bun 1.3+ and Docker; the server-side packages also run on Node 22+.
+`test:e2e` downloads Playwright's Chromium on first run. On a fresh Linux
+machine it may also need the browser's system libraries:
+`cd examples/shop && sudo bunx playwright install-deps chromium`.
+
+To try the example by hand - see vitals, errors, a deploy and flags in the
+browser - run `bun run build && bun run start` in [`examples/shop`](examples/shop).
