@@ -32,6 +32,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      # The Playwright runner is Node: it imports the compiled packages.
+      - run: bun run build
       - run: bunx playwright install --with-deps chromium
         working-directory: examples/shop
       - run: bun run build
