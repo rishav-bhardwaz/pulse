@@ -95,6 +95,20 @@ A complete app - Vite + React 19, two deployments, a test server that
 "deploys" - is in [`examples/shop`](examples/shop), with Playwright tests
 that prove each feature in a real browser.
 
+## Stability
+
+pulse follows semantic versioning from 1.0. Covered:
+
+- **The public API** - every export of every entry point, pinned by
+  [`test/api.test.ts`](test/api.test.ts).
+- **The wire format** (`Batch` and the event types). Additive changes only
+  within 1.x: a 1.x collector accepts what any 1.x client sends, so clients
+  cached in users' browsers keep working through collector upgrades.
+- **The Postgres table**: columns are only added within 1.x.
+
+Not covered: attribution keys reported by browsers (they follow what browsers
+expose), log and error message text, and anything not exported.
+
 ## Docs
 
 - [Architecture](docs/ARCHITECTURE.md) - how each piece works and why
