@@ -23,7 +23,12 @@ let transport: MemoryTransport;
 let root: Root;
 let container: HTMLElement;
 
+// These tests throw on purpose; React logs every caught render error with
+// console.error. Keep the output for real failures, not the expected ones.
+const consoleError = console.error;
+
 beforeEach(() => {
+  console.error = () => {};
   sessionStorage.clear();
   transport = new MemoryTransport();
   pulse = new Pulse({ app: "web", release: "1", transport, route: "/", plugins: [errors()] });
@@ -33,6 +38,7 @@ beforeEach(() => {
 afterEach(async () => {
   act(() => root?.unmount());
   await pulse.destroy();
+  console.error = consoleError;
 });
 
 function render(ui: React.ReactNode, options = {}) {
