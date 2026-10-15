@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 - 2026-10-15
+
+First stable release. The public API, the wire format and the Postgres table
+are covered by semantic versioning (see the README's Stability section);
+`test/api.test.ts` pins every entry point.
+
+- CI runs the compiled server-side packages on Node 22 and 24.
+
 ## 0.9.0
 
 - Docs: README, architecture, adoption guide, decision records, package and

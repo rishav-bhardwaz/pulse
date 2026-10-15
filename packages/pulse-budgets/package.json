@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-budgets",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "Performance budgets for CI: bundle sizes (raw, gzip, brotli) and field Web Vitals, with diffs against the base branch.",
   "license": "MIT",
   "type": "module",
