@@ -28,3 +28,34 @@ for (const [name, load] of Object.entries(entryPoints)) {
     ).toMatchSnapshot();
   });
 }
+
+// The single package re-exports the parts unchanged: same names, same values.
+const single: Record<string, [string, string[]]> = {
+  ".": [
+    "../packages/pulse/src/index.ts",
+    ["core", "vitals", "errors", "skew", "flags"].map((p) => `../packages/pulse-${p}/src/index.ts`),
+  ],
+  "./testing": ["../packages/pulse/src/testing.ts", ["../packages/pulse-core/src/testing.ts"]],
+  "./next/client": [
+    "../packages/pulse/src/next-client.ts",
+    ["../packages/pulse-next/src/client.tsx"],
+  ],
+  ...Object.fromEntries(
+    ["react", "next", "collector", "budgets"].map((part) => [
+      `./${part}`,
+      [`../packages/pulse/src/${part}.ts`, [`../packages/pulse-${part}/src/index.ts`]],
+    ]),
+  ),
+};
+
+for (const [subpath, [entry, parts]] of Object.entries(single)) {
+  test(`@riszzav/pulse${subpath.slice(1)} re-exports its parts exactly`, async () => {
+    const a = (await import(entry)) as Record<string, unknown>;
+    const b: Record<string, unknown> = Object.assign(
+      {},
+      ...(await Promise.all(parts.map((p) => import(p)))),
+    );
+    expect(Object.keys(a).sort()).toEqual(Object.keys(b).sort());
+    for (const key of Object.keys(b)) expect(a[key]).toBe(b[key]);
+  });
+}

@@ -1,0 +1,39 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../pulse-budgets/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-collector/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-core/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-errors/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-flags/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-next/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-react/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-skew/tsconfig.build.json"
+    },
+    {
+      "path": "../pulse-vitals/tsconfig.build.json"
+    }
+  ]
+}

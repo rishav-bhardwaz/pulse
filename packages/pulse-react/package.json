@@ -1,6 +1,6 @@
 {
   "name": "@riszzav/pulse-react",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "React bindings for pulse: provider, error boundary, React 19 root error handlers, flag and route hooks.",
   "license": "MIT",
   "type": "module",
@@ -40,5 +40,10 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

@@ -8,13 +8,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@riszzav/pulse-collector": "workspace:*",
-    "@riszzav/pulse-core": "workspace:*",
-    "@riszzav/pulse-errors": "workspace:*",
-    "@riszzav/pulse-flags": "workspace:*",
-    "@riszzav/pulse-react": "workspace:*",
-    "@riszzav/pulse-skew": "workspace:*",
-    "@riszzav/pulse-vitals": "workspace:*",
+    "@riszzav/pulse": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

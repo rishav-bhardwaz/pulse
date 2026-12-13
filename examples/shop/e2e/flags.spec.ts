@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { bucket } from "@riszzav/pulse-flags";
+import { bucket } from "@riszzav/pulse";
 import { FLAGS } from "../src/flags.ts";
 import { reset, waitForEvents } from "./helpers.ts";
 

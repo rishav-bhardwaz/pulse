@@ -1,0 +1,92 @@
+{
+  "name": "@riszzav/pulse",
+  "version": "1.2.0",
+  "description": "Frontend runtime platform in one package: Web Vitals, errors, deploy-skew protection and feature flags at the root; React, Next.js, the collector and CI budgets as subpaths.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/budgets-cli.js",
+    "./src/budgets-cli.ts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishav-bhardwaz/pulse.git",
+    "directory": "packages/pulse"
+  },
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "bun": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./react": {
+      "bun": "./src/react.ts",
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./next": {
+      "bun": "./src/next.ts",
+      "types": "./dist/next.d.ts",
+      "default": "./dist/next.js"
+    },
+    "./next/client": {
+      "bun": "./src/next-client.ts",
+      "types": "./dist/next-client.d.ts",
+      "default": "./dist/next-client.js"
+    },
+    "./collector": {
+      "bun": "./src/collector.ts",
+      "types": "./dist/collector.d.ts",
+      "default": "./dist/collector.js"
+    },
+    "./budgets": {
+      "bun": "./src/budgets.ts",
+      "types": "./dist/budgets.d.ts",
+      "default": "./dist/budgets.js"
+    }
+  },
+  "bin": {
+    "pulse-budgets": "./dist/budgets-cli.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@riszzav/pulse-budgets": "workspace:*",
+    "@riszzav/pulse-collector": "workspace:*",
+    "@riszzav/pulse-core": "workspace:*",
+    "@riszzav/pulse-errors": "workspace:*",
+    "@riszzav/pulse-flags": "workspace:*",
+    "@riszzav/pulse-next": "workspace:*",
+    "@riszzav/pulse-react": "workspace:*",
+    "@riszzav/pulse-skew": "workspace:*",
+    "@riszzav/pulse-vitals": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^18.3.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

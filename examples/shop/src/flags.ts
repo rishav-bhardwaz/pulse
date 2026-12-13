@@ -1,4 +1,4 @@
-import { defineFlags } from "@riszzav/pulse-flags";
+import { defineFlags } from "@riszzav/pulse";
 
 export const FLAGS = defineFlags({
   checkout: {

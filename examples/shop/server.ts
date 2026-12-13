@@ -5,9 +5,8 @@
  * is for.
  */
 import { join } from "node:path";
-import { createCollector, MemorySink } from "@riszzav/pulse-collector";
-import { bootstrapScript, evaluateFlags } from "@riszzav/pulse-flags";
-import { DEPLOYMENT_HEADER, versionHandler } from "@riszzav/pulse-skew";
+import { bootstrapScript, DEPLOYMENT_HEADER, evaluateFlags, versionHandler } from "@riszzav/pulse";
+import { createCollector, MemorySink } from "@riszzav/pulse/collector";
 import { FLAGS } from "./src/flags.ts";
 
 const root = join(import.meta.dir, "dist");

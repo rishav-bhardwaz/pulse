@@ -1,5 +1,5 @@
 import type { APIRequestContext, Page } from "@playwright/test";
-import type { PulseEvent } from "@riszzav/pulse-core";
+import type { PulseEvent } from "@riszzav/pulse";
 
 export type Stored = PulseEvent & {
   deployment: string | null;

@@ -10,6 +10,14 @@ const { evaluateFlags, defineFlags } = await pkg("pulse-flags");
 const { versionHandler } = await pkg("pulse-skew");
 const { parseSize } = await pkg("pulse-budgets");
 await pkg("pulse-next");
+// The single package: the root and the subpaths that need no framework.
+const single = await pkg("pulse");
+for (const file of ["collector.js", "budgets.js", "testing.js"]) await pkg("pulse", file);
+if (
+  single.createPulse === undefined ||
+  single.defineFlags !== (await pkg("pulse-flags")).defineFlags
+)
+  throw new Error("single package");
 
 const sink = new MemorySink();
 const collect = createCollector({ sink });
@@ -34,4 +42,6 @@ if (flags.x !== "a") throw new Error("flags");
 if ((await versionHandler("d")(new Request("https://a/")).json()).deployment !== "d")
   throw new Error("skew");
 if (parseSize("1 kB") !== 1000) throw new Error("budgets");
-console.log(`node ${process.version}: collector, flags, skew, budgets and next load and work`);
+console.log(
+  `node ${process.version}: collector, flags, skew, budgets, next and the single package load and work`,
+);
