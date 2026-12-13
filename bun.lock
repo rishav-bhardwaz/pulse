@@ -28,7 +28,7 @@
     },
     "packages/pulse": {
       "name": "@riszzav/pulse",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "bin": {
         "pulse-budgets": "./dist/budgets-cli.js",
       },
@@ -57,7 +57,7 @@
     },
     "packages/pulse-budgets": {
       "name": "@riszzav/pulse-budgets",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "bin": {
         "pulse-budgets": "./dist/bin.js",
       },
@@ -70,7 +70,7 @@
     },
     "packages/pulse-collector": {
       "name": "@riszzav/pulse-collector",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
         "zod": "^4.6.7",
@@ -83,25 +83,25 @@
     },
     "packages/pulse-core": {
       "name": "@riszzav/pulse-core",
-      "version": "1.2.0",
+      "version": "1.2.1",
     },
     "packages/pulse-errors": {
       "name": "@riszzav/pulse-errors",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-flags": {
       "name": "@riszzav/pulse-flags",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-next": {
       "name": "@riszzav/pulse-next",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-collector": "workspace:*",
         "@riszzav/pulse-flags": "workspace:*",
@@ -126,7 +126,7 @@
     },
     "packages/pulse-react": {
       "name": "@riszzav/pulse-react",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
         "@riszzav/pulse-errors": "workspace:*",
@@ -147,14 +147,14 @@
     },
     "packages/pulse-skew": {
       "name": "@riszzav/pulse-skew",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-vitals": {
       "name": "@riszzav/pulse-vitals",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "dependencies": {
         "@riszzav/pulse-core": "workspace:*",
         "web-vitals": "^6.2.3",

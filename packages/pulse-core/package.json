@@ -1,6 +1,6 @@
 {
   "name": "@riszzav/pulse-core",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Browser runtime telemetry core: batching beacon transport, sessions, sampling and the wire format.",
   "license": "MIT",
   "type": "module",

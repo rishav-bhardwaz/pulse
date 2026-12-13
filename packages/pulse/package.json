@@ -1,6 +1,6 @@
 {
   "name": "@riszzav/pulse",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Frontend runtime platform in one package: Web Vitals, errors, deploy-skew protection and feature flags at the root; React, Next.js, the collector and CI budgets as subpaths.",
   "license": "MIT",
   "type": "module",

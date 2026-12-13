@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 - 2026-12-13
+
+- `pulse-collector`: `vitalsReport` and `errorsReport` without `until` no
+  longer drop the newest events. The end defaulted to "now" with an exclusive
+  bound, so events stamped in the same millisecond - or by a collector whose
+  clock runs slightly ahead - were left out (found by an intermittent CI
+  failure).
+
 ## 1.2.0 - 2026-12-13
 
 - `@riszzav/pulse`: the whole platform in one install. Client, vitals,

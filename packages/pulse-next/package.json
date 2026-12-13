@@ -1,6 +1,6 @@
 {
   "name": "@riszzav/pulse-next",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Next.js integration for pulse: deployment ids for skew protection, route templates, collector and version route handlers.",
   "license": "MIT",
   "type": "module",
