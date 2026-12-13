@@ -1,9 +1,14 @@
 # pulse
 
+[![npm](https://img.shields.io/npm/v/@riszzav/pulse?label=%40riszzav%2Fpulse)](https://www.npmjs.com/package/@riszzav/pulse)
+[![license](https://img.shields.io/npm/l/@riszzav/pulse)](LICENSE)
+
 A frontend runtime platform: **real-user performance, errors, deploy-skew
 protection and feature flags** for web apps, reported to a collector you own.
 
 ```ts
+import { createPulse, errors, flagsPlugin, skew, vitals } from "@riszzav/pulse";
+
 const pulse = createPulse({
   app: "shop",
   release: "4.12.0",
@@ -29,6 +34,24 @@ const pulse = createPulse({
 | **Feature flags**       | Typed flags with deterministic rollouts that the server and browser compute identically - SSR renders the final variant, no flicker. Values hold still within a page view. One exposure event per variant per session, so experiment analysis counts only users who saw a variant. QA overrides via URL.                                              |
 | **Budgets in CI**       | `pulse-budgets size` fails a PR whose bundles exceed limits or grow past an allowance against `main`, with a PR-comment table. `pulse-budgets vitals` fails on field p75 regressions per route.                                                                                                                                                       |
 | **A collector you own** | A Web-standard handler (Next.js route, Bun, Hono, Node) with validation, CORS, clock-skew correction, bot filtering and rate limits; a Postgres sink with p75 and error reports.                                                                                                                                                                      |
+
+## Install
+
+```bash
+bun add @riszzav/pulse      # or: npm install @riszzav/pulse
+```
+
+| import                                              |                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
+| `@riszzav/pulse`                                    | client, `vitals()`, `errors()`, `skew()`, flags                    |
+| `@riszzav/pulse/react`                              | `PulseProvider`, `ErrorBoundary`, `createFlagHooks`, root handlers |
+| `@riszzav/pulse/next`, `@riszzav/pulse/next/client` | `withPulse`, collector and version routes, `PulseNextRoute`        |
+| `@riszzav/pulse/collector`                          | ingestion handler, Postgres sink, reports                          |
+| `@riszzav/pulse/budgets`                            | budgets API; the `pulse-budgets` CLI comes with the package        |
+| `@riszzav/pulse/testing`                            | `MemoryTransport`                                                  |
+
+Each part is also published on its own, as below -
+[all packages on npm](https://www.npmjs.com/~riszzav).
 
 ## Packages
 
