@@ -1,7 +1,9 @@
-import { ErrorBoundary, useFlag } from "@rishav-bhardwaz/pulse-react";
+import { createFlagHooks, ErrorBoundary } from "@rishav-bhardwaz/pulse-react";
 import { lazy, Suspense, useEffect, useState } from "react";
-import type { FLAGS } from "./flags.ts";
+import { FLAGS } from "./flags.ts";
 import { Link, usePath, useRoute } from "./router.tsx";
+
+const { useFlag } = createFlagHooks(FLAGS);
 
 const Settings = lazy(() => import("./Settings.tsx"));
 const DEPLOYMENT = import.meta.env.VITE_DEPLOYMENT ?? "dev";
@@ -22,7 +24,7 @@ function Home() {
   const [banner, setBanner] = useState(false);
   const [broken, setBroken] = useState(false);
   const [count, setCount] = useState(0);
-  const checkout = useFlag<typeof FLAGS, "checkout">("checkout", "classic");
+  const checkout = useFlag("checkout");
   useEffect(() => {
     // A late banner without reserved space: a layout shift.
     const t = setTimeout(() => setBanner(true), 300);

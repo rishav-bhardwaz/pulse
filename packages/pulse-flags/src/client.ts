@@ -131,6 +131,6 @@ export function createFlags<const D extends FlagDefinitions>(options: FlagsOptio
 }
 
 /** Plugin form: attaches exposure logging to a pulse client. */
-export function flagsPlugin(flags: Flags<FlagDefinitions>): PulsePlugin {
+export function flagsPlugin<D extends FlagDefinitions>(flags: Flags<D>): PulsePlugin {
   return { name: "flags", setup: (pulse) => flags.attach(pulse) };
 }

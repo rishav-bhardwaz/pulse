@@ -11,7 +11,7 @@ import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { PulseProvider } from "../src/context.tsx";
 import { ErrorBoundary } from "../src/error-boundary.tsx";
-import { useFlag, useRouteTemplate } from "../src/hooks.ts";
+import { createFlagHooks, useFlag, useRouteTemplate } from "../src/hooks.ts";
 import { reactRootErrorHandlers } from "../src/root.ts";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -79,6 +79,24 @@ function ResettableApp() {
 
 function Checkout() {
   return <p>{useFlag<typeof FLAGS, "checkout">("checkout", "classic")}</p>;
+}
+
+const typed = createFlagHooks(FLAGS);
+
+function TypedCheckout() {
+  const variant: "classic" | "one-page" = typed.useFlag("checkout");
+  return <p>{variant}</p>;
+}
+
+// Compile-time only (never called): `bun run typecheck` fails if these regress.
+export function useFlagTypes(): void {
+  // @ts-expect-error - not a defined flag
+  typed.useFlag("chekout");
+  // @ts-expect-error - "on" is not a variant of checkout
+  const wrong: "on" = typed.useFlag("checkout");
+  const client: { get(flag: "checkout"): "classic" | "one-page" } | null = typed.useFlags();
+  void wrong;
+  void client;
 }
 
 let go: (t: string) => void = () => {};
@@ -156,6 +174,36 @@ describe("hooks", () => {
     expect(transport.events.filter((e): e is ExposureEvent => e.kind === "exposure")).toHaveLength(
       1,
     );
+  });
+
+  test("createFlagHooks: typed useFlag reads the client, logs one exposure", async () => {
+    const flags = createFlags({
+      definitions: FLAGS,
+      bootstrap: { checkout: "one-page" },
+      url: "https://a/",
+    });
+    render(
+      <PulseProvider pulse={pulse} flags={flags}>
+        <TypedCheckout />
+      </PulseProvider>,
+    );
+    flags.attach(pulse);
+    expect(container.textContent).toBe("one-page");
+    act(() =>
+      root.render(
+        <PulseProvider pulse={pulse} flags={flags}>
+          <TypedCheckout />
+          <TypedCheckout />
+        </PulseProvider>,
+      ),
+    );
+    await pulse.flush();
+    expect(transport.events.filter((e) => e.kind === "exposure")).toHaveLength(1);
+  });
+
+  test("createFlagHooks: without a client, the flag's own default", () => {
+    render(<TypedCheckout />);
+    expect(container.textContent).toBe("classic");
   });
 
   test("useFlag falls back without a flags client", () => {

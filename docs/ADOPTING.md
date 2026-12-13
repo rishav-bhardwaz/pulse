@@ -37,7 +37,8 @@ default once you trust the numbers.
 ## 5. Flags
 
 Move one flag at a time: define it with `defineFlags`, evaluate it on the
-server with `flagBootstrap`, read it with `useFlag`. If a provider such as
+server with `flagBootstrap`, read it with the `useFlag` from
+`createFlagHooks(FLAGS)` - flag names and variants are then type-checked. If a provider such as
 PostHog stays the source of truth, use `posthogProvider` and bootstrap
 PostHog with the same values.
 

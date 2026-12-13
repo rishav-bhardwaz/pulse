@@ -39,7 +39,7 @@ const pulse = createPulse({
 | [`pulse-errors`](packages/pulse-errors)       | capture, stack parsing, fingerprints, breadcrumbs                               |
 | [`pulse-skew`](packages/pulse-skew)           | deploy skew detection and recovery                                              |
 | [`pulse-flags`](packages/pulse-flags)         | flags, rollouts, bootstrap, exposures, PostHog provider                         |
-| [`pulse-react`](packages/pulse-react)         | provider, `ErrorBoundary`, React 19 root handlers, `useFlag`                    |
+| [`pulse-react`](packages/pulse-react)         | provider, `ErrorBoundary`, React 19 root handlers, typed `useFlag`              |
 | [`pulse-next`](packages/pulse-next)           | `withPulse`, route templates, collector and version routes                      |
 | [`pulse-collector`](packages/pulse-collector) | ingestion handler, Postgres sink, reports                                       |
 | [`pulse-budgets`](packages/pulse-budgets)     | bundle-size and field-vitals budgets for CI                                     |

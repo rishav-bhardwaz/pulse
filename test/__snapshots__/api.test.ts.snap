@@ -80,6 +80,7 @@ exports[`public API: pulse-react 1`] = `
 [
   "ErrorBoundary: function",
   "PulseProvider: function",
+  "createFlagHooks: function",
   "reactRootErrorHandlers: function",
   "useFlag: function",
   "useFlagsClient: function",

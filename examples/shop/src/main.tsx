@@ -29,7 +29,7 @@ const pulse = createPulse({
     vitals({ longAnimationFrames: { thresholdMs: 100 } }),
     errors(),
     skew({ deployment, versionUrl: "/api/version", pollIntervalMs: 0 }),
-    flagsPlugin(flags as never),
+    flagsPlugin(flags),
   ],
 });
 window.__pulse = pulse; // the e2e tests flush through it

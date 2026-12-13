@@ -19,7 +19,7 @@ function setup(options: Partial<Parameters<typeof createFlags<typeof FLAGS>>[0]>
     app: "web",
     release: "1",
     transport,
-    plugins: [flagsPlugin(flags as never)],
+    plugins: [flagsPlugin(flags)],
   });
   const exposures = async () => {
     await pulse.flush();
