@@ -1,6 +1,6 @@
 {
   "name": "@rishav-bhardwaz/pulse-collector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ingest pulse beacons: a fetch handler with validation, CORS, clock-skew correction, bot filtering and rate limits.",
   "license": "MIT",
   "type": "module",

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-13
+
+- `pulse-react`: `createFlagHooks(FLAGS)` returns `useFlag` and `useFlags`
+  bound to your definitions - `useFlag("checkout")` is typed
+  `"classic" | "one-page"`, a misspelt flag or variant fails to compile, and
+  without a flags client it returns the flag's own default. The generic
+  `useFlag` is unchanged.
+- `pulse-flags`: `flagsPlugin` is generic, so a typed `Flags` client is
+  accepted without a cast.
+
 ## 1.0.0 - 2026-10-15
 
 First stable release. The public API, the wire format and the Postgres table
