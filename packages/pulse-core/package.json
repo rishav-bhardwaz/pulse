@@ -30,5 +30,8 @@
     "node": ">=20"
   },
   "dependencies": {},
-  "peerDependencies": {}
+  "peerDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
 }

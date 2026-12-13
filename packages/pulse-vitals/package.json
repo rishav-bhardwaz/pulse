@@ -28,5 +28,8 @@
     "@rishav-bhardwaz/pulse-core": "workspace:*",
     "web-vitals": "^6.2.3"
   },
-  "peerDependencies": {}
+  "peerDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
 }

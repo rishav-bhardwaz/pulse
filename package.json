@@ -15,7 +15,8 @@
     "check": "bun run lint && bun run typecheck && bun run test",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down -v",
-    "test:e2e": "bun run build && cd examples/shop && bunx playwright install chromium && bun run build && bunx playwright test"
+    "test:e2e": "bun run build && cd examples/shop && bunx playwright install chromium && bun run build && bunx playwright test",
+    "release:npm": "bun scripts/publish.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

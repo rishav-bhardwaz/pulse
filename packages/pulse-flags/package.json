@@ -27,5 +27,8 @@
   "dependencies": {
     "@rishav-bhardwaz/pulse-core": "workspace:*"
   },
-  "peerDependencies": {}
+  "peerDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
 }
