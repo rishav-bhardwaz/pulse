@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-12-13
+
+- `@riszzav/pulse`: the whole platform in one install. Client, vitals,
+  errors, skew and flags at the root; `react`, `next`, `next/client`,
+  `collector`, `budgets` and `testing` as subpaths; the `pulse-budgets` CLI
+  included. Each part is still published on its own.
+- `react` and `next` are optional peers, so npm installs them only if the app
+  depends on them.
+- Packages are published to npm under `@riszzav`.
+
 ## 1.1.0 - 2026-12-13
 
 - `pulse-react`: `createFlagHooks(FLAGS)` returns `useFlag` and `useFlags`
