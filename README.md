@@ -1,7 +1,7 @@
 # pulse
 
 [![npm](https://img.shields.io/npm/v/@riszzav/pulse?label=%40riszzav%2Fpulse)](https://www.npmjs.com/package/@riszzav/pulse)
-[![license](https://img.shields.io/npm/l/@riszzav/pulse)](LICENSE)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A frontend runtime platform: **real-user performance, errors, deploy-skew
 protection and feature flags** for web apps, reported to a collector you own.
