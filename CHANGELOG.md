@@ -41,7 +41,7 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.7.0
 
-- `@rishav-bhardwaz/pulse-budgets`: `pulse-budgets size` measures build output
+- `@riszzav/pulse-budgets`: `pulse-budgets size` measures build output
   as a CDN serves it (gzip 9, brotli 11), per file or in total, fails on
   limits and on growth against the base branch's report, matches hashed
   chunks across builds, and writes a PR-comment table. `pulse-budgets vitals`
@@ -50,19 +50,19 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.6.0
 
-- `@rishav-bhardwaz/pulse-react`: `PulseProvider`, `ErrorBoundary` (reset by
+- `@riszzav/pulse-react`: `PulseProvider`, `ErrorBoundary` (reset by
   button or `resetKeys`, named boundaries, component stacks),
   `reactRootErrorHandlers` for React 19's `onCaughtError`, `onUncaughtError`
   and `onRecoverableError` (hydration mismatches), `useFlag`,
   `useRouteTemplate`, `useTrack`.
-- `@rishav-bhardwaz/pulse-next`: `withPulse` (Next's `deploymentId`, the id in
+- `@riszzav/pulse-next`: `withPulse` (Next's `deploymentId`, the id in
   the client bundle and on every response), `PulseNextRoute` (App Router
   params to route templates), `pulseCollectorRoute`, `pulseVersionRoute`,
   `flagBootstrap`.
 
 ## 0.5.0
 
-- `@rishav-bhardwaz/pulse-flags`: typed flag definitions; deterministic rollout
+- `@riszzav/pulse-flags`: typed flag definitions; deterministic rollout
   buckets that the server and the browser compute identically, so SSR can
   bootstrap the page with no flash of the default; an escaped bootstrap script;
   values fixed for the length of a page view; one exposure event per variant
@@ -71,7 +71,7 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.4.0
 
-- `@rishav-bhardwaz/pulse-skew`: deploy skew protection. Learns of a newer
+- `@riszzav/pulse-skew`: deploy skew protection. Learns of a newer
   deployment from a response header or a version endpoint (on focus and on a
   jittered interval), then turns the next in-app navigation into a full page
   load. Chunk load errors (webpack, Vite, Chromium, Firefox, Safari) reload at
@@ -79,7 +79,7 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.3.0
 
-- `@rishav-bhardwaz/pulse-errors`: uncaught errors, unhandled rejections and
+- `@riszzav/pulse-errors`: uncaught errors, unhandled rejections and
   failed script loads; V8 and Gecko/WebKit stack parsing; fingerprints stable
   across deploys and browsers (normalised messages, hash-free file paths, no
   line numbers or minified names); breadcrumbs that never read element text;
@@ -87,7 +87,7 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.2.0
 
-- `@rishav-bhardwaz/pulse-vitals`: LCP, INP, CLS, FCP and TTFB from web-vitals 6
+- `@riszzav/pulse-vitals`: LCP, INP, CLS, FCP and TTFB from web-vitals 6
   with attribution (LCP sub-parts, INP sub-parts and longest script, largest
   shift), soft navigations, and metrics attributed to the page view they
   happened on rather than the route current when they were reported.
@@ -98,10 +98,10 @@ are covered by semantic versioning (see the README's Stability section);
 
 ## 0.1.0
 
-- `@rishav-bhardwaz/pulse-core`: the wire format; a batching client that sends
+- `@riszzav/pulse-core`: the wire format; a batching client that sends
   with `fetch` while the page lives and `sendBeacon` when it is hidden
   (`text/plain`, so no CORS preflight); byte-limited batches, bounded retry
   queue, session-sticky nested sampling, `beforeSend` scrubbing, plugins.
-- `@rishav-bhardwaz/pulse-collector`: a Web-standard handler with zod
+- `@riszzav/pulse-collector`: a Web-standard handler with zod
   validation and size bounds, CORS allow-list, clock-skew correction, bot
   filtering, per-IP rate limits and coarse client/country enrichment.

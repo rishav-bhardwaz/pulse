@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-collector",
+  "name": "@riszzav/pulse-collector",
   "version": "1.1.0",
   "description": "Ingest pulse beacons: a fetch handler with validation, CORS, clock-skew correction, bot filtering and rate limits.",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-core": "workspace:*",
+    "@riszzav/pulse-core": "workspace:*",
     "zod": "^4.6.7"
   },
   "peerDependencies": {},

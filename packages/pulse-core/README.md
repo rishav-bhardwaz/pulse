@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-core
+# @riszzav/pulse-core
 
 Browser runtime telemetry core: batching beacon transport, sessions, sampling and the wire format.
 

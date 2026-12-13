@@ -1,5 +1,5 @@
-import type { EventInput } from "@rishav-bhardwaz/pulse-core";
-import type { FlagDefinitions, Flags, VariantOf } from "@rishav-bhardwaz/pulse-flags";
+import type { EventInput } from "@riszzav/pulse-core";
+import type { FlagDefinitions, Flags, VariantOf } from "@riszzav/pulse-flags";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { useFlagsClient, usePulse } from "./context.js";
 

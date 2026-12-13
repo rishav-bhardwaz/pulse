@@ -1,4 +1,4 @@
-import { hash01, type StackFrame } from "@rishav-bhardwaz/pulse-core";
+import { hash01, type StackFrame } from "@riszzav/pulse-core";
 
 /**
  * Messages with their variable parts replaced, so "Cannot read properties of

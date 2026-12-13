@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-errors
+# @riszzav/pulse-errors
 
 Error capture for pulse: stack parsing, build-stable fingerprints, breadcrumbs, noise filtering and per-fingerprint rate limits.
 

@@ -1,4 +1,4 @@
-import type { Pulse } from "@rishav-bhardwaz/pulse-core";
+import type { Pulse } from "@riszzav/pulse-core";
 import { round, sanitizeUrl } from "./url.js";
 
 /** The parts of the Long Animation Frames API we read (not yet in TS's DOM lib). */

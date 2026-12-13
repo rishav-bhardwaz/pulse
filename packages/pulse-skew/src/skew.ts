@@ -1,4 +1,4 @@
-import type { Pulse, PulsePlugin, SkewEvent } from "@rishav-bhardwaz/pulse-core";
+import type { Pulse, PulsePlugin, SkewEvent } from "@riszzav/pulse-core";
 import { isChunkLoadError } from "./chunk-errors.js";
 import { ReloadGuard } from "./guard.js";
 

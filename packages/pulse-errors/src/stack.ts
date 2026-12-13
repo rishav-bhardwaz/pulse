@@ -1,4 +1,4 @@
-import type { StackFrame } from "@rishav-bhardwaz/pulse-core";
+import type { StackFrame } from "@riszzav/pulse-core";
 
 // V8:              "    at fn (https://x/app.js:10:5)", "    at https://x/app.js:10:5", "at async fn (...)"
 // SpiderMonkey/JSC: "fn@https://x/app.js:10:5", "@https://x/app.js:10:5"

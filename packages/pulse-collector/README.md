@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-collector
+# @riszzav/pulse-collector
 
 Ingest pulse beacons: a fetch handler with validation, CORS, clock-skew correction, bot filtering and rate limits.
 

@@ -1,4 +1,4 @@
-import { DEPLOYMENT_HEADER } from "@rishav-bhardwaz/pulse-skew";
+import { DEPLOYMENT_HEADER } from "@riszzav/pulse-skew";
 
 interface Header {
   key: string;

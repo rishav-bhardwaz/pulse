@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { Pulse, type ErrorEvent as PulseError, type SkewEvent } from "@rishav-bhardwaz/pulse-core";
-import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
+import { Pulse, type ErrorEvent as PulseError, type SkewEvent } from "@riszzav/pulse-core";
+import { MemoryTransport } from "@riszzav/pulse-core/testing";
 import { isChunkLoadError } from "../src/chunk-errors.ts";
 import { ReloadGuard } from "../src/guard.ts";
 import { type SkewOptions, skew, skewState, versionHandler } from "../src/skew.ts";

@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-flags",
+  "name": "@riszzav/pulse-flags",
   "version": "1.1.0",
   "description": "Feature flags for pulse: typed definitions, deterministic rollouts shared by server and browser, flicker-free bootstrap, exposure logging, QA overrides.",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-core": "workspace:*"
+    "@riszzav/pulse-core": "workspace:*"
   },
   "peerDependencies": {},
   "publishConfig": {

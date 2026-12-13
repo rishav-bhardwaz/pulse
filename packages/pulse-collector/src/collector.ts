@@ -1,4 +1,4 @@
-import type { Batch, PulseEvent } from "@rishav-bhardwaz/pulse-core";
+import type { Batch, PulseEvent } from "@riszzav/pulse-core";
 import { RateLimiter } from "./rate-limit.js";
 import { batchSchema } from "./schema.js";
 import { type Client, isBot, parseClient } from "./user-agent.js";

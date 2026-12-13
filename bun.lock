@@ -14,13 +14,13 @@
     "examples/shop": {
       "name": "@pulse-examples/shop",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-collector": "workspace:*",
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
-        "@rishav-bhardwaz/pulse-errors": "workspace:*",
-        "@rishav-bhardwaz/pulse-flags": "workspace:*",
-        "@rishav-bhardwaz/pulse-react": "workspace:*",
-        "@rishav-bhardwaz/pulse-skew": "workspace:*",
-        "@rishav-bhardwaz/pulse-vitals": "workspace:*",
+        "@riszzav/pulse-collector": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
+        "@riszzav/pulse-errors": "workspace:*",
+        "@riszzav/pulse-flags": "workspace:*",
+        "@riszzav/pulse-react": "workspace:*",
+        "@riszzav/pulse-skew": "workspace:*",
+        "@riszzav/pulse-vitals": "workspace:*",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
@@ -33,8 +33,8 @@
       },
     },
     "packages/pulse-budgets": {
-      "name": "@rishav-bhardwaz/pulse-budgets",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-budgets",
+      "version": "1.1.0",
       "bin": {
         "pulse-budgets": "./dist/bin.js",
       },
@@ -46,10 +46,10 @@
       },
     },
     "packages/pulse-collector": {
-      "name": "@rishav-bhardwaz/pulse-collector",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-collector",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -59,31 +59,31 @@
       },
     },
     "packages/pulse-core": {
-      "name": "@rishav-bhardwaz/pulse-core",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-core",
+      "version": "1.1.0",
     },
     "packages/pulse-errors": {
-      "name": "@rishav-bhardwaz/pulse-errors",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-errors",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-flags": {
-      "name": "@rishav-bhardwaz/pulse-flags",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-flags",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-next": {
-      "name": "@rishav-bhardwaz/pulse-next",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-next",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-collector": "workspace:*",
-        "@rishav-bhardwaz/pulse-flags": "workspace:*",
-        "@rishav-bhardwaz/pulse-react": "workspace:*",
-        "@rishav-bhardwaz/pulse-skew": "workspace:*",
+        "@riszzav/pulse-collector": "workspace:*",
+        "@riszzav/pulse-flags": "workspace:*",
+        "@riszzav/pulse-react": "workspace:*",
+        "@riszzav/pulse-skew": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "^26.6.12",
@@ -98,12 +98,12 @@
       },
     },
     "packages/pulse-react": {
-      "name": "@rishav-bhardwaz/pulse-react",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-react",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
-        "@rishav-bhardwaz/pulse-errors": "workspace:*",
-        "@rishav-bhardwaz/pulse-flags": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
+        "@riszzav/pulse-errors": "workspace:*",
+        "@riszzav/pulse-flags": "workspace:*",
       },
       "devDependencies": {
         "@types/react": "^19.3.3",
@@ -116,17 +116,17 @@
       },
     },
     "packages/pulse-skew": {
-      "name": "@rishav-bhardwaz/pulse-skew",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-skew",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
       },
     },
     "packages/pulse-vitals": {
-      "name": "@rishav-bhardwaz/pulse-vitals",
-      "version": "0.7.0",
+      "name": "@riszzav/pulse-vitals",
+      "version": "1.1.0",
       "dependencies": {
-        "@rishav-bhardwaz/pulse-core": "workspace:*",
+        "@riszzav/pulse-core": "workspace:*",
         "web-vitals": "^6.2.3",
       },
     },
@@ -260,23 +260,23 @@
 
     "@pulse-examples/shop": ["@pulse-examples/shop@workspace:examples/shop"],
 
-    "@rishav-bhardwaz/pulse-budgets": ["@rishav-bhardwaz/pulse-budgets@workspace:packages/pulse-budgets"],
+    "@riszzav/pulse-budgets": ["@riszzav/pulse-budgets@workspace:packages/pulse-budgets"],
 
-    "@rishav-bhardwaz/pulse-collector": ["@rishav-bhardwaz/pulse-collector@workspace:packages/pulse-collector"],
+    "@riszzav/pulse-collector": ["@riszzav/pulse-collector@workspace:packages/pulse-collector"],
 
-    "@rishav-bhardwaz/pulse-core": ["@rishav-bhardwaz/pulse-core@workspace:packages/pulse-core"],
+    "@riszzav/pulse-core": ["@riszzav/pulse-core@workspace:packages/pulse-core"],
 
-    "@rishav-bhardwaz/pulse-errors": ["@rishav-bhardwaz/pulse-errors@workspace:packages/pulse-errors"],
+    "@riszzav/pulse-errors": ["@riszzav/pulse-errors@workspace:packages/pulse-errors"],
 
-    "@rishav-bhardwaz/pulse-flags": ["@rishav-bhardwaz/pulse-flags@workspace:packages/pulse-flags"],
+    "@riszzav/pulse-flags": ["@riszzav/pulse-flags@workspace:packages/pulse-flags"],
 
-    "@rishav-bhardwaz/pulse-next": ["@rishav-bhardwaz/pulse-next@workspace:packages/pulse-next"],
+    "@riszzav/pulse-next": ["@riszzav/pulse-next@workspace:packages/pulse-next"],
 
-    "@rishav-bhardwaz/pulse-react": ["@rishav-bhardwaz/pulse-react@workspace:packages/pulse-react"],
+    "@riszzav/pulse-react": ["@riszzav/pulse-react@workspace:packages/pulse-react"],
 
-    "@rishav-bhardwaz/pulse-skew": ["@rishav-bhardwaz/pulse-skew@workspace:packages/pulse-skew"],
+    "@riszzav/pulse-skew": ["@riszzav/pulse-skew@workspace:packages/pulse-skew"],
 
-    "@rishav-bhardwaz/pulse-vitals": ["@rishav-bhardwaz/pulse-vitals@workspace:packages/pulse-vitals"],
+    "@riszzav/pulse-vitals": ["@riszzav/pulse-vitals@workspace:packages/pulse-vitals"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
 

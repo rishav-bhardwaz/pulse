@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { Batch } from "@rishav-bhardwaz/pulse-core";
+import type { Batch } from "@riszzav/pulse-core";
 import { createCollector } from "../src/collector.ts";
 import { RateLimiter } from "../src/rate-limit.ts";
 import { MemorySink } from "../src/sinks.ts";
@@ -158,7 +158,7 @@ describe("collector", () => {
   });
 
   test("accepts what the browser client actually sends", async () => {
-    const { Pulse } = await import("@rishav-bhardwaz/pulse-core");
+    const { Pulse } = await import("@riszzav/pulse-core");
     const { sink, collect } = make({ now: Date.now });
     const pulse = new Pulse({
       app: "web",

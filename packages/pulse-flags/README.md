@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-flags
+# @riszzav/pulse-flags
 
 Feature flags for pulse: typed definitions, deterministic rollouts shared by server and browser, flicker-free bootstrap, exposure logging, QA overrides.
 

@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-skew",
+  "name": "@riszzav/pulse-skew",
   "version": "1.1.0",
   "description": "Deploy skew protection for pulse: detect a newer deployment, recover from chunk load errors, reload safely.",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-core": "workspace:*"
+    "@riszzav/pulse-core": "workspace:*"
   },
   "peerDependencies": {},
   "publishConfig": {

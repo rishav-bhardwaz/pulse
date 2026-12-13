@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-budgets
+# @riszzav/pulse-budgets
 
 Performance budgets for CI: bundle sizes (raw, gzip, brotli) and field Web Vitals, with diffs against the base branch.
 

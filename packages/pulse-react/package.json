@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-react",
+  "name": "@riszzav/pulse-react",
   "version": "1.1.0",
   "description": "React bindings for pulse: provider, error boundary, React 19 root error handlers, flag and route hooks.",
   "license": "MIT",
@@ -25,9 +25,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-core": "workspace:*",
-    "@rishav-bhardwaz/pulse-errors": "workspace:*",
-    "@rishav-bhardwaz/pulse-flags": "workspace:*"
+    "@riszzav/pulse-core": "workspace:*",
+    "@riszzav/pulse-errors": "workspace:*",
+    "@riszzav/pulse-flags": "workspace:*"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"

@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-next",
+  "name": "@riszzav/pulse-next",
   "version": "1.1.0",
   "description": "Next.js integration for pulse: deployment ids for skew protection, route templates, collector and version route handlers.",
   "license": "MIT",
@@ -30,10 +30,10 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-collector": "workspace:*",
-    "@rishav-bhardwaz/pulse-flags": "workspace:*",
-    "@rishav-bhardwaz/pulse-react": "workspace:*",
-    "@rishav-bhardwaz/pulse-skew": "workspace:*"
+    "@riszzav/pulse-collector": "workspace:*",
+    "@riszzav/pulse-flags": "workspace:*",
+    "@riszzav/pulse-react": "workspace:*",
+    "@riszzav/pulse-skew": "workspace:*"
   },
   "peerDependencies": {
     "next": "^15.0.0 || ^16.0.0",

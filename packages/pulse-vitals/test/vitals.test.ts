@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { Pulse } from "@rishav-bhardwaz/pulse-core";
-import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
+import { Pulse } from "@riszzav/pulse-core";
+import { MemoryTransport } from "@riszzav/pulse-core/testing";
 import type { MetricWithAttribution } from "web-vitals/attribution";
 import { type LongAnimationFrame, loafProps } from "../src/loaf.ts";
 import { sanitizeUrl } from "../src/url.ts";

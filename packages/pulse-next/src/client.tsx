@@ -1,5 +1,5 @@
 "use client";
-import { useRouteTemplate } from "@rishav-bhardwaz/pulse-react";
+import { useRouteTemplate } from "@riszzav/pulse-react";
 import { useParams, usePathname } from "next/navigation.js";
 import { templateFromParams } from "./route.js";
 

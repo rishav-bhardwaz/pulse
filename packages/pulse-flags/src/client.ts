@@ -1,4 +1,4 @@
-import type { Pulse, PulsePlugin } from "@rishav-bhardwaz/pulse-core";
+import type { Pulse, PulsePlugin } from "@riszzav/pulse-core";
 import { bucket, type FlagDefinitions, type FlagValues, type VariantOf } from "./define.js";
 import { readOverrides } from "./overrides.js";
 

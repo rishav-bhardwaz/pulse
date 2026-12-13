@@ -1,4 +1,4 @@
-import { createFlagHooks, ErrorBoundary } from "@rishav-bhardwaz/pulse-react";
+import { createFlagHooks, ErrorBoundary } from "@riszzav/pulse-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { FLAGS } from "./flags.ts";
 import { Link, usePath, useRoute } from "./router.tsx";

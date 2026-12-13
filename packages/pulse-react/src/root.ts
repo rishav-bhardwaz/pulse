@@ -1,5 +1,5 @@
-import type { Pulse } from "@rishav-bhardwaz/pulse-core";
-import { captureError } from "@rishav-bhardwaz/pulse-errors";
+import type { Pulse } from "@riszzav/pulse-core";
+import { captureError } from "@riszzav/pulse-errors";
 
 type Info = { componentStack?: string | null };
 

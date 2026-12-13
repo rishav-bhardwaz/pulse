@@ -1,9 +1,9 @@
-import { createPulse } from "@rishav-bhardwaz/pulse-core";
-import { errors } from "@rishav-bhardwaz/pulse-errors";
-import { createFlags, flagsPlugin } from "@rishav-bhardwaz/pulse-flags";
-import { PulseProvider, reactRootErrorHandlers } from "@rishav-bhardwaz/pulse-react";
-import { skew } from "@rishav-bhardwaz/pulse-skew";
-import { vitals } from "@rishav-bhardwaz/pulse-vitals";
+import { createPulse } from "@riszzav/pulse-core";
+import { errors } from "@riszzav/pulse-errors";
+import { createFlags, flagsPlugin } from "@riszzav/pulse-flags";
+import { PulseProvider, reactRootErrorHandlers } from "@riszzav/pulse-react";
+import { skew } from "@riszzav/pulse-skew";
+import { vitals } from "@riszzav/pulse-vitals";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import { FLAGS } from "./flags.ts";

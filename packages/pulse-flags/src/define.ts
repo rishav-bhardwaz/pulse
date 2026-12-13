@@ -1,4 +1,4 @@
-import { hash01 } from "@rishav-bhardwaz/pulse-core";
+import { hash01 } from "@riszzav/pulse-core";
 
 export interface FlagDefinition<V extends string = string> {
   variants: readonly V[];

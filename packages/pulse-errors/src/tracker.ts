@@ -1,8 +1,4 @@
-import type {
-  Pulse,
-  ErrorEvent as PulseErrorEvent,
-  PulsePlugin,
-} from "@rishav-bhardwaz/pulse-core";
+import type { Pulse, ErrorEvent as PulseErrorEvent, PulsePlugin } from "@riszzav/pulse-core";
 import { Breadcrumbs, type InstrumentOptions, instrument } from "./breadcrumbs.js";
 import { fingerprint } from "./fingerprint.js";
 import { isExtensionFrame, parseStack } from "./stack.js";

@@ -1,5 +1,5 @@
-import type { Pulse } from "@rishav-bhardwaz/pulse-core";
-import type { FlagDefinitions, Flags } from "@rishav-bhardwaz/pulse-flags";
+import type { Pulse } from "@riszzav/pulse-core";
+import type { FlagDefinitions, Flags } from "@riszzav/pulse-flags";
 import { createContext, type ReactNode, useContext } from "react";
 
 interface PulseContextValue {

@@ -1,5 +1,5 @@
 {
-  "name": "@rishav-bhardwaz/pulse-errors",
+  "name": "@riszzav/pulse-errors",
   "version": "1.1.0",
   "description": "Error capture for pulse: stack parsing, build-stable fingerprints, breadcrumbs, noise filtering and per-fingerprint rate limits.",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-core": "workspace:*"
+    "@riszzav/pulse-core": "workspace:*"
   },
   "peerDependencies": {},
   "publishConfig": {

@@ -8,13 +8,13 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@rishav-bhardwaz/pulse-collector": "workspace:*",
-    "@rishav-bhardwaz/pulse-core": "workspace:*",
-    "@rishav-bhardwaz/pulse-errors": "workspace:*",
-    "@rishav-bhardwaz/pulse-flags": "workspace:*",
-    "@rishav-bhardwaz/pulse-react": "workspace:*",
-    "@rishav-bhardwaz/pulse-skew": "workspace:*",
-    "@rishav-bhardwaz/pulse-vitals": "workspace:*",
+    "@riszzav/pulse-collector": "workspace:*",
+    "@riszzav/pulse-core": "workspace:*",
+    "@riszzav/pulse-errors": "workspace:*",
+    "@riszzav/pulse-flags": "workspace:*",
+    "@riszzav/pulse-react": "workspace:*",
+    "@riszzav/pulse-skew": "workspace:*",
+    "@riszzav/pulse-vitals": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

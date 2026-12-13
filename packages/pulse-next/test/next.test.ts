@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { MemorySink } from "@rishav-bhardwaz/pulse-collector";
-import { defineFlags } from "@rishav-bhardwaz/pulse-flags";
+import { MemorySink } from "@riszzav/pulse-collector";
+import { defineFlags } from "@riszzav/pulse-flags";
 import { resolveDeploymentId, withPulse } from "../src/config.ts";
 import { templateFromParams } from "../src/route.ts";
 import { flagBootstrap, pulseCollectorRoute, pulseVersionRoute } from "../src/server.ts";

@@ -1,4 +1,4 @@
-# @rishav-bhardwaz/pulse-skew
+# @riszzav/pulse-skew
 
 Deploy skew protection for pulse: detect a newer deployment, recover from chunk load errors, reload safely.
 

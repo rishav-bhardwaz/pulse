@@ -1,6 +1,6 @@
-import { type CollectorOptions, createCollector } from "@rishav-bhardwaz/pulse-collector";
-import { bootstrapScript, evaluateFlags, type FlagDefinitions } from "@rishav-bhardwaz/pulse-flags";
-import { versionHandler } from "@rishav-bhardwaz/pulse-skew";
+import { type CollectorOptions, createCollector } from "@riszzav/pulse-collector";
+import { bootstrapScript, evaluateFlags, type FlagDefinitions } from "@riszzav/pulse-flags";
+import { versionHandler } from "@riszzav/pulse-skew";
 import { resolveDeploymentId } from "./config.js";
 
 /**

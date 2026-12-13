@@ -1,4 +1,4 @@
-import type { Breadcrumb, Pulse } from "@rishav-bhardwaz/pulse-core";
+import type { Breadcrumb, Pulse } from "@riszzav/pulse-core";
 
 /** A ring buffer of what happened before an error. */
 export class Breadcrumbs {

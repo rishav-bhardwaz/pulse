@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { randomBytes } from "node:crypto";
-import { Pulse } from "@rishav-bhardwaz/pulse-core";
+import { Pulse } from "@riszzav/pulse-core";
 import pg from "pg";
 import { createCollector } from "../src/collector.ts";
 import { errorsReport, migratePulse, postgresSink, vitalsReport } from "../src/postgres.ts";

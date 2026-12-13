@@ -1,4 +1,4 @@
-import { useRouteTemplate } from "@rishav-bhardwaz/pulse-react";
+import { useRouteTemplate } from "@riszzav/pulse-react";
 import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 
 /** A deliberately small router: enough to have client-side navigations. */

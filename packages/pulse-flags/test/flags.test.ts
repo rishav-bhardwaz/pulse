@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { type ExposureEvent, Pulse } from "@rishav-bhardwaz/pulse-core";
-import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
+import { type ExposureEvent, Pulse } from "@riszzav/pulse-core";
+import { MemoryTransport } from "@riszzav/pulse-core/testing";
 import { createFlags, type FlagProvider, flagsPlugin } from "../src/client.ts";
 import { bootstrapScript, bucket, defineFlags, evaluateFlags } from "../src/define.ts";
 import { readOverrides } from "../src/overrides.ts";

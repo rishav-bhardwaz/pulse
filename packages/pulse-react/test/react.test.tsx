@@ -1,12 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import {
-  type ExposureEvent,
-  Pulse,
-  type ErrorEvent as PulseError,
-} from "@rishav-bhardwaz/pulse-core";
-import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
-import { errors } from "@rishav-bhardwaz/pulse-errors";
-import { createFlags, defineFlags } from "@rishav-bhardwaz/pulse-flags";
+import { type ExposureEvent, Pulse, type ErrorEvent as PulseError } from "@riszzav/pulse-core";
+import { MemoryTransport } from "@riszzav/pulse-core/testing";
+import { errors } from "@riszzav/pulse-errors";
+import { createFlags, defineFlags } from "@riszzav/pulse-flags";
 import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { PulseProvider } from "../src/context.tsx";

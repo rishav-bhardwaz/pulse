@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { Pulse, type ErrorEvent as PulseError } from "@rishav-bhardwaz/pulse-core";
-import { MemoryTransport } from "@rishav-bhardwaz/pulse-core/testing";
+import { Pulse, type ErrorEvent as PulseError } from "@riszzav/pulse-core";
+import { MemoryTransport } from "@riszzav/pulse-core/testing";
 import { describeElement } from "../src/breadcrumbs.ts";
 import { fingerprint, normalizeFile, normalizeMessage } from "../src/fingerprint.ts";
 import { parseStack } from "../src/stack.ts";
