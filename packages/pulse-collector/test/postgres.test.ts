@@ -34,8 +34,17 @@ describe.skipIf(!available)("postgres sink", () => {
   };
 
   /** Real clients, a real collector, a real table. */
-  async function session(ua: string, release: string, report: (p: Pulse) => void) {
-    const collect = createCollector({ sink: postgresSink(pool, schema), rateLimitPerMinute: 0 });
+  async function session(
+    ua: string,
+    release: string,
+    report: (p: Pulse) => void,
+    collectorNow?: () => number,
+  ) {
+    const collect = createCollector({
+      sink: postgresSink(pool, schema),
+      rateLimitPerMinute: 0,
+      ...(collectorNow ? { now: collectorNow } : {}),
+    });
     const pulse = new Pulse({
       app: "shop",
       release,
@@ -121,6 +130,42 @@ describe.skipIf(!available)("postgres sink", () => {
       sessions: 5,
       releases: ["1.0.0", "1.1.0"],
     });
+  });
+
+  test("reports without `until` include the newest events, even from a collector clock slightly ahead", async () => {
+    // A collector on another machine stamps events by its own clock; 30s ahead
+    // is within tolerance. A report run right after must still count them.
+    await session(
+      UA.desktop,
+      "1.2.0",
+      (p) => {
+        p.track({
+          kind: "vital",
+          name: "TTFB",
+          value: 123,
+          rating: "good",
+          id: "t1",
+          navigationType: "navigate",
+        });
+        p.track({
+          kind: "error",
+          fingerprint: "f0f0f0f0f0f0f0f0",
+          type: "Error",
+          message: "from the future",
+          count: 1,
+          frames: [],
+          source: "window",
+          handled: false,
+          breadcrumbs: [],
+        });
+      },
+      () => Date.now() + 30_000,
+    );
+    const since = new Date(Date.now() - 60_000);
+    const errors = await errorsReport(pool, { app: "shop", since, schema });
+    expect(errors.map((e) => e.fingerprint)).toContain("f0f0f0f0f0f0f0f0");
+    const vitals = await vitalsReport(pool, { app: "shop", since, schema });
+    expect(vitals.rows.find((r) => r.metric === "TTFB")?.samples).toBe(1);
   });
 
   test("the rest of the event is kept as jsonb", async () => {

@@ -130,6 +130,7 @@ export function postgresSink(db: Queryable, schema = "pulse"): Sink {
 export interface ReportOptions {
   app: string;
   since: Date;
+  /** Exclusive end. Omitted: no end - everything since `since`, including events stamped this millisecond. */
   until?: Date;
   device?: "mobile" | "tablet" | "desktop";
   schema?: string;
@@ -143,10 +144,10 @@ export async function vitalsReport(db: Queryable, o: ReportOptions) {
             percentile_cont(0.75) WITHIN GROUP (ORDER BY value) AS p75,
             count(*)::int AS samples
        FROM ${s}.events
-      WHERE kind = 'vital' AND app = $1 AND ts >= $2 AND ts < $3 AND ($4::text IS NULL OR device = $4)
+      WHERE kind = 'vital' AND app = $1 AND ts >= $2 AND ($3::timestamptz IS NULL OR ts < $3) AND ($4::text IS NULL OR device = $4)
       GROUP BY route, name
       ORDER BY route, name`,
-    [o.app, o.since, o.until ?? new Date(), o.device ?? null],
+    [o.app, o.since, o.until ?? null, o.device ?? null],
   );
   return { rows: rows.map((r) => ({ ...r, p75: Number(r.p75) })) };
 }
@@ -173,11 +174,11 @@ export async function errorsReport(db: Queryable, o: ReportOptions & { limit?: n
             min(ts) AS first_seen,
             max(ts) AS last_seen
        FROM ${s}.events
-      WHERE kind = 'error' AND app = $1 AND ts >= $2 AND ts < $3
+      WHERE kind = 'error' AND app = $1 AND ts >= $2 AND ($3::timestamptz IS NULL OR ts < $3)
       GROUP BY 1
       ORDER BY sessions DESC, occurrences DESC
       LIMIT $4`,
-    [o.app, o.since, o.until ?? new Date(), o.limit ?? 50],
+    [o.app, o.since, o.until ?? null, o.limit ?? 50],
   );
   return rows;
 }
