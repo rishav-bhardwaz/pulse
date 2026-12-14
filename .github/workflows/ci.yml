@@ -15,7 +15,7 @@ jobs:
     env:
       PULSE_TEST_PG_URL: postgres://pulse:pulse@localhost:5432/pulse
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint
@@ -29,7 +29,7 @@ jobs:
     # Frames, sendBeacon, dynamic import failures - exist only in a browser.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       # The Playwright runner is Node: it imports the compiled packages.
@@ -40,7 +40,7 @@ jobs:
         working-directory: examples/shop
       - run: bunx playwright test
         working-directory: examples/shop
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-traces, path: examples/shop/test-results }
 
@@ -51,9 +51,9 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}" }
       - run: bun install --frozen-lockfile
       - run: bun run build
